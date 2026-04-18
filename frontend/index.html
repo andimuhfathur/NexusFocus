@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR WhatsApp</title>
+</head>
+<body>
+    <h2>Scan QR WhatsApp</h2>
+    <div id="qrcode"></div>
+    <p id="status"></p>
+
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        const socket = io("http://localhost:3000");
+
+        socket.on('qr', (qr) => {
+            document.getElementById('qrcode').innerHTML = "";
+            new QRCode(document.getElementById("qrcode"), qr);
+        });
+
+        socket.on('ready', (msg) => {
+            document.getElementById('status').innerText = msg;
+        });
+    </script>
+</body>
+</html>
